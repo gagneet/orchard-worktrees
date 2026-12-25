@@ -1,0 +1,70 @@
+<idea-plugin>
+    <id>com.silverfox.orchard</id>
+    <name>Orchard</name>
+    <vendor url="https://github.com/gagneet/orchard-worktrees">Silverfox Technologies</vendor>
+
+    <description><![CDATA[
+        <p><b>Orchard</b> manages Git worktrees from inside the IDE so you can run
+        several branches side by side without stashing or switching. Built for
+        parallel, experiment-driven development.</p>
+        <ul>
+            <li>Create one or many worktrees from a dialog</li>
+            <li>A dedicated tool window listing worktrees and saved sessions</li>
+            <li>Open any worktree in a new IDE window</li>
+            <li>Save a set of branches as a reusable "session" and restore it later</li>
+            <li>Safe removal with optional branch deletion</li>
+        </ul>
+        <p>Worktrees are created in a sibling folder next to the repository so Git
+        and the indexer never recurse into them.</p>
+    ]]></description>
+
+    <!-- Compatible with any IntelliJ-based IDE that bundles Git (WebStorm, IDEA, etc.) -->
+    <depends>com.intellij.modules.platform</depends>
+    <depends>Git4Idea</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <projectService serviceImplementation="com.silverfox.orchard.services.WorktreeManager"/>
+        <projectService serviceImplementation="com.silverfox.orchard.services.SessionManager"/>
+        <projectService serviceImplementation="com.silverfox.orchard.settings.WorktreeSettings"/>
+
+        <toolWindow id="Orchard"
+                    anchor="right"
+                    icon="/icons/worktree.svg"
+                    factoryClass="com.silverfox.orchard.ui.WorktreeToolWindowFactory"/>
+
+        <projectConfigurable parentId="tools"
+                             id="com.silverfox.orchard.settings"
+                             displayName="Orchard"
+                             instance="com.silverfox.orchard.settings.WorktreeConfigurable"/>
+
+        <notificationGroup id="Orchard" displayType="BALLOON"/>
+
+        <postStartupActivity implementation="com.silverfox.orchard.startup.WorktreeStartupActivity"/>
+    </extensions>
+
+    <actions>
+        <group id="com.silverfox.orchard.ActionGroup"
+               text="Orchard Worktrees"
+               popup="true">
+            <add-to-group group-id="Git.Menu" anchor="last"/>
+
+            <action id="com.silverfox.orchard.CreateWorktree"
+                    class="com.silverfox.orchard.actions.CreateWorktreeAction"
+                    text="Create Worktree..."
+                    description="Create a new Git worktree"/>
+            <action id="com.silverfox.orchard.CreateMultipleWorktrees"
+                    class="com.silverfox.orchard.actions.CreateMultipleWorktreesAction"
+                    text="Create Multiple Worktrees..."
+                    description="Create several Git worktrees at once"/>
+            <action id="com.silverfox.orchard.QuickCreateWorktree"
+                    class="com.silverfox.orchard.actions.QuickCreateWorktreeAction"
+                    text="Quick Worktree from Current Branch..."
+                    description="Create a worktree seeded from the current branch"/>
+            <separator/>
+            <action id="com.silverfox.orchard.ManageWorktrees"
+                    class="com.silverfox.orchard.actions.ManageWorktreesAction"
+                    text="Show Orchard Tool Window"
+                    description="Open the Orchard tool window"/>
+        </group>
+    </actions>
+</idea-plugin>
