@@ -14,18 +14,18 @@ but integrated into the IDE to cut context switching.
 
 ## What it does (v0.1.0)
 
-- **Create a worktree** from a dialog — pick the branch and base, optionally
+- **Create a worktree** from a dialog - pick the branch and base, optionally
   create the branch, optionally open it in a new window.
 - **Create multiple worktrees** at once, one branch per line.
 - **Quick worktree** seeded from your current branch.
 - **Tool window** (right dock, "Orchard") listing every worktree with a
   clean / dirty / missing status indicator, plus your saved sessions.
   Double-click a worktree to open it in a new window.
-- **Sessions** — save the current set of branches as a named session and
+- **Sessions** - save the current set of branches as a named session and
   restore them (recreate all their worktrees) later. Ideal for "spin up my
   whole experiment set again."
 - **Safe removal** with an optional branch delete.
-- **Statistics** — counts and on-disk size of your worktrees.
+- **Statistics** - counts and on-disk size of your worktrees.
 - **Settings** under `Settings | Tools | Orchard`.
 
 Worktrees are created in a **sibling folder** next to the repository
