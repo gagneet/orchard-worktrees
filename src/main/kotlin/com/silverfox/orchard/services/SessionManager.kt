@@ -56,12 +56,10 @@ class SessionManager : SimplePersistentStateComponent<SessionManager.State>(Stat
         entry.branches.addAll(branches)
         if (entry.createdAtEpoch == 0L) entry.createdAtEpoch = now
         entry.lastUsedEpoch = now
-        state.intIncrementModificationCount()
     }
 
     fun delete(name: String) {
         state.sessions.removeAll { it.name.equals(name, ignoreCase = true) }
-        state.intIncrementModificationCount()
     }
 
     /**
@@ -80,7 +78,6 @@ class SessionManager : SimplePersistentStateComponent<SessionManager.State>(Stat
         val result = manager.createMultiple(entry.branches.toList(), baseBranch, createBranch)
 
         entry.lastUsedEpoch = System.currentTimeMillis()
-        state.intIncrementModificationCount()
 
         return when (result) {
             is WorktreeResult.Ok -> WorktreeResult.Ok(result.value.size)

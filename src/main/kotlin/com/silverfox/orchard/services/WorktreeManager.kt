@@ -210,8 +210,13 @@ class WorktreeManager(private val project: Project) {
     /** Opens a worktree directory in a new IDE window (on the EDT). */
     fun openInNewWindow(worktree: Worktree) {
         ApplicationManager.getApplication().invokeLater {
-            // NOTE: OpenProjectTask.build() is the stable Java-friendly factory.
-            // If your platform version renames it, use `OpenProjectTask { }`.
+            // OpenProjectTask.build() is a binary-stable companion factory across
+            // all supported builds. (The OpenProjectTask { } Kotlin builder is NOT
+            // an option: it inlines the internal all-args constructor, whose
+            // signature changes between builds -> NoSuchMethodError at runtime.
+            // build() is only @Deprecated on the newest build, which is a harmless
+            // warning, not an incompatibility.)
+            @Suppress("DEPRECATION")
             com.intellij.ide.impl.ProjectUtil.openOrImport(
                 worktree.path,
                 com.intellij.ide.impl.OpenProjectTask.build(),

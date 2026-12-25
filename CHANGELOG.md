@@ -6,6 +6,21 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-26
+
+### Fixed
+- Removed all use of IntelliJ internal API (`BaseState.intIncrementModificationCount()`)
+  from `SessionManager`; mutating the persisted list/fields already marks the
+  state dirty. Clears the Plugin Verifier's internal-API findings, which were
+  reported against every supported IDE build.
+
+### Notes
+- The Plugin Verifier now reports Orchard as Compatible on all target builds.
+  The newest EAP build (263) still shows one harmless "deprecated API" note for
+  `OpenProjectTask.build()`; that method stays binary-stable across builds, so it
+  is kept deliberately — the non-deprecated Kotlin builder is unusable because it
+  binds an internal constructor whose signature changes between builds.
+
 ## [0.1.0] - 2026-12-25
 
 Initial release.
@@ -30,5 +45,6 @@ Initial release.
 - Built on the IntelliJ Platform Gradle Plugin 2.x (Kotlin, JDK 21), targeting
   WebStorm / IntelliJ IDEA 2025.2+ (build 252+).
 
-[Unreleased]: https://github.com/gagneet/orchard-worktrees/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/gagneet/orchard-worktrees/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/gagneet/orchard-worktrees/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/gagneet/orchard-worktrees/releases/tag/v0.1.0
