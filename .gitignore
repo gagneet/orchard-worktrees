@@ -1,0 +1,9 @@
+.gradle/
+.intellijPlatform/
+build/
+.idea/
+!.idea/icon.svg
+*.iml
+out/
+.kotlin/
+.DS_Store
