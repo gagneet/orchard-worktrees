@@ -2,6 +2,8 @@
 
 **Plant a branch, keep your place.**
 
+[Marketplace listing](https://plugins.jetbrains.com/plugin/37744-orchard) · [Changelog](CHANGELOG.md) · [Publishing guide](PUBLISHING.md)
+
 Orchard is a JetBrains IDE plugin (WebStorm, IntelliJ IDEA, and other
 IntelliJ-based IDEs) for managing **Git worktrees** from inside the IDE — so you
 can run several branches side by side without stashing or switching. Built for
@@ -38,7 +40,11 @@ and the IDE indexer never recurse into them. The location is configurable.
 
 - A JetBrains IDE **2025.2+** (build 252+). To target an older IDE, lower
   `platformVersion` and `pluginSinceBuild` in `gradle.properties`.
-- **JDK 21** (the IDE's bundled JBR works).
+- **JDK 21 to build.** The Gradle daemon itself must run on JDK 21. A newer JDK
+  (24+) makes Gradle 8.14's Kotlin DSL fail while compiling the build scripts,
+  with a cryptic error such as `IllegalArgumentException: 27`. The IDE's bundled
+  JBR *is* a JDK 21 — point `JAVA_HOME` at it, or install Temurin 21. See
+  [Troubleshooting the build](#troubleshooting-the-build).
 - `git` on the `PATH`.
 
 ---
@@ -75,6 +81,31 @@ pluginSinceBuild = 252
 ```
 
 `runIde` downloads the requested IDE the first time; later runs are cached.
+
+On Windows PowerShell, invoke the wrapper as `.\gradlew.bat buildPlugin` (PowerShell
+does not run scripts from the current directory without the `.\` prefix).
+
+### Troubleshooting the build
+
+**`IllegalArgumentException: <number>` or a bare cryptic number as the error** —
+the Gradle daemon is running on a JDK that's too new for Gradle 8.14 (it only
+understands up to Java 24). Point Gradle at JDK 21 and restart the daemon:
+
+```bash
+# macOS — use the IDE's bundled JBR (a JDK 21), or Temurin 21
+export JAVA_HOME="/Applications/WebStorm.app/Contents/jbr/Contents/Home"
+./gradlew --stop && ./gradlew buildPlugin
+```
+```powershell
+# Windows PowerShell — locate a JetBrains JBR automatically
+$java = Get-ChildItem "C:\Program Files\JetBrains", "$env:LOCALAPPDATA\JetBrains\Toolbox\apps" `
+        -Recurse -Filter java.exe -ErrorAction SilentlyContinue |
+        Where-Object { $_.FullName -match '\\jbr\\bin\\java\.exe$' } | Select-Object -First 1
+$env:JAVA_HOME = Split-Path (Split-Path $java.FullName)
+.\gradlew.bat --stop ; .\gradlew.bat buildPlugin
+```
+
+Keep a JDK 21 for building this project even if your default `java` is newer.
 
 ---
 
