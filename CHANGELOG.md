@@ -6,6 +6,12 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-29
+
+### Added
+- Marketplace / IDE plugin icon (`pluginIcon.svg` with a dark-theme variant).
+- `PRIVACY.md` — Orchard collects and transmits no data; linked from the listing.
+
 ## [0.1.1] - 2026-12-26
 
 ### Fixed
@@ -45,6 +51,7 @@ Initial release.
 - Built on the IntelliJ Platform Gradle Plugin 2.x (Kotlin, JDK 21), targeting
   WebStorm / IntelliJ IDEA 2025.2+ (build 252+).
 
-[Unreleased]: https://github.com/gagneet/orchard-worktrees/compare/v0.1.1...HEAD
+[Unreleased]: https://github.com/gagneet/orchard-worktrees/compare/v0.1.2...HEAD
+[0.1.2]: https://github.com/gagneet/orchard-worktrees/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/gagneet/orchard-worktrees/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/gagneet/orchard-worktrees/releases/tag/v0.1.0
